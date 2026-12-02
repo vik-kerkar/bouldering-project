@@ -1,6 +1,6 @@
+import type { Place } from "@/app/types";
 import {
   SearchMode,
-  Place,
   NewDestination,
   UploadedImage,
   Coordinate,
