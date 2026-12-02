@@ -1,9 +1,16 @@
-import { Stack } from "expo-router";
+import { useEffect, useState } from "react";
 import { useFonts } from "expo-font";
-import { useEffect } from "react";
 import * as SplashScreen from "expo-splash-screen";
+import { NavigationContainer } from "@react-navigation/native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-export default function RootLayout() {
+import App from "./App";
+
+SplashScreen.preventAutoHideAsync();
+
+export default function Root() {
+  const [queryClient] = useState(() => new QueryClient());
   const [fontsLoaded, error] = useFonts({
     "PramukhRounded-Bold": require("../assets/fonts/PramukhRounded-Bold.otf"),
     "PramukhRounded-SemiBold": require("../assets/fonts/PramukhRounded-Semibold.otf"),
@@ -26,8 +33,12 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Index" />
-    </Stack>
+    <SafeAreaProvider>
+      <QueryClientProvider client={queryClient}>
+        <NavigationContainer>
+          <App />
+        </NavigationContainer>
+      </QueryClientProvider>
+    </SafeAreaProvider>
   );
 }

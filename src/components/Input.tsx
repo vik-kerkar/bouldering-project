@@ -35,7 +35,6 @@ const styles = StyleSheet.create({
     color: colors.text,
     alignSelf: "flex-start",
     marginBlockEnd: 6,
-    textIndent: "3px",
   },
   icon: {
     position: "absolute",
