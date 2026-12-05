@@ -3,9 +3,17 @@ import MapView, {
   Marker,
   PROVIDER_GOOGLE,
 } from "react-native-maps";
-import { StyleSheet, View, Text } from "react-native";
+import { Platform, StyleSheet, View, Text } from "react-native";
+import Constants, { ExecutionEnvironment } from "expo-constants";
 import { MarkerIcon } from "@/assets/icons";
 import { typography } from "../theme";
+
+// Expo Go for iOS (SDK 55+) ships react-native-maps without the Google Maps SDK.
+const mapProvider =
+  Platform.OS === "ios" &&
+  Constants.executionEnvironment === ExecutionEnvironment.StoreClient
+    ? undefined
+    : PROVIDER_GOOGLE;
 
 interface MapProps {
   testID: string;
@@ -55,7 +63,7 @@ const Map = (props: MapProps) => {
       testID={testID}
       style={[styles.container, { height }]}
       mapType="satellite"
-      provider={PROVIDER_GOOGLE}
+      provider={mapProvider}
       onPress={onPress}
       initialRegion={{
         latitude: latitude,

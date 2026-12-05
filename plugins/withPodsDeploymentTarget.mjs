@@ -1,5 +1,4 @@
-import { withPodfile } from "@expo/config-plugins";
-import { mergeContents } from "@expo/config-plugins/build/utils/generateCode.js";
+import { CodeGenerator, withPodfile } from "expo/config-plugins.js";
 
 // Xcode 27 rejects pods (e.g. resource bundle targets) whose deployment target
 // is below 15.0, so raise every pod target to the app's deployment target.
@@ -14,7 +13,7 @@ const POST_INSTALL = `    min_ios = podfile_properties['ios.deploymentTarget'] |
 
 export default function withPodsDeploymentTarget(config) {
   return withPodfile(config, (config) => {
-    config.modResults.contents = mergeContents({
+    config.modResults.contents = CodeGenerator.mergeContents({
       tag: "pods-deployment-target",
       src: config.modResults.contents,
       newSrc: POST_INSTALL,

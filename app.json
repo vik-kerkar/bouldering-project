@@ -44,10 +44,12 @@
         {
           "ios": {
             "deploymentTarget": "16.4",
-            "buildReactNativeFromSource": true
+            "enableSceneSupport": true
           }
         }
-      ]
+      ],
+      "expo-status-bar",
+      "expo-web-browser"
     ]
   }
 }

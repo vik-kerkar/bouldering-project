@@ -1,4 +1,4 @@
-import { withAppDelegate } from "@expo/config-plugins";
+import { withAppDelegate } from "expo/config-plugins.js";
 
 const MAPS_BLOCK =
   /(\/\/ @generated begin react-native-maps-init[^\n]*\n)[\s\S]*?(\/\/ @generated end react-native-maps-init[^\n]*)/;

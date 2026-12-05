@@ -13,12 +13,7 @@ const styles = StyleSheet.create({
 });
 
 type ButtonType =
-  | "next"
-  | "previous"
-  | "reset"
-  | "save"
-  | "disabled"
-  | "disabled-save";
+  "next" | "previous" | "reset" | "save" | "disabled" | "disabled-save";
 
 interface ImageButtonProps {
   testID: string;
