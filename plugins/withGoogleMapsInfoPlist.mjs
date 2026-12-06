@@ -1,4 +1,4 @@
-import { withAppDelegate } from "expo/config-plugins.js";
+import { withAppDelegate } from "expo/config-plugins";
 
 const MAPS_BLOCK =
   /(\/\/ @generated begin react-native-maps-init[^\n]*\n)[\s\S]*?(\/\/ @generated end react-native-maps-init[^\n]*)/;
@@ -27,28 +27,11 @@ export default function withGoogleMapsInfoPlist(config) {
     }
 
     // Preserve Expo's generated markers, but replace the block contents.
+    // The block sits before super.application(...), which runs before
+    // SceneDelegate creates the window and starts React Native.
     const updatedBlock = `${match[1]}${INFO_PLIST_INIT}\n${match[2]}`;
 
-    // Remove the existing block from its current position.
-    contents = contents.replace(match[0], "");
-
-    // Find the React Native startup conditional.
-    const insertionPoint = contents.indexOf("#if os(iOS) || os(tvOS)");
-
-    if (insertionPoint === -1) {
-      throw new Error(
-        "Could not find the React Native startup section in AppDelegate.swift.",
-      );
-    }
-
-    // Insert Google Maps initialisation before React Native starts.
-    contents =
-      contents.slice(0, insertionPoint) +
-      updatedBlock +
-      "\n\n    " +
-      contents.slice(insertionPoint);
-
-    config.modResults.contents = contents;
+    config.modResults.contents = contents.replace(match[0], updatedBlock);
 
     return config;
   });

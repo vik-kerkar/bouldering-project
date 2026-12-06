@@ -1,4 +1,4 @@
-import { CodeGenerator, withPodfile } from "expo/config-plugins.js";
+import { CodeGenerator, withPodfile } from "expo/config-plugins";
 
 // Xcode 27 rejects pods (e.g. resource bundle targets) whose deployment target
 // is below 15.0, so raise every pod target to the app's deployment target.
