@@ -1,4 +1,5 @@
-import { Place, NewDestination } from "../types";
+import type { Place } from "@/app/types";
+import { NewDestination } from "../types";
 
 export const createPlaceSlice = (
   set: (

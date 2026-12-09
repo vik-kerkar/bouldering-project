@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
   title: {
     ...typography.heading2,
     color: colors.primary1,
-    marginBlockEnd: 24,
+    marginBlockEnd: 12,
     alignSelf: "center",
   },
   newAreaMarker: {

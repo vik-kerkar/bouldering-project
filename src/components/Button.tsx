@@ -41,6 +41,7 @@ const Button = ({
   <Pressable
     style={[styles[type], styles.boxShadow, disabled ? styles.disabled : {}]}
     onPress={onPress}
+    disabled={disabled}
   >
     <Text style={styles.label}>{label}</Text>
   </Pressable>

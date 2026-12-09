@@ -4,6 +4,7 @@ import {
   NavigationProp,
   ParamListBase,
 } from "@react-navigation/native";
+import type { BottomTabNavigationEventMap } from "@react-navigation/bottom-tabs";
 
 export type RootTabParamList = {
   Destinations: NavigatorScreenParams<DestinationsStackParamList>;
@@ -30,7 +31,11 @@ export type Navigation = {
   navigation: NavigationProp<ParamListBase>;
 };
 
-export type TabPressEvent = EventArg<"tabPress", true>;
+export type TabPressEvent = EventArg<
+  "tabPress",
+  true,
+  BottomTabNavigationEventMap["tabPress"]["data"]
+>;
 
 export interface Place {
   id: string;

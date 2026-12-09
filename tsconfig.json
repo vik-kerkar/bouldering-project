@@ -3,26 +3,10 @@
   "compilerOptions": {
     "strict": true,
     "paths": {
-      "@/*": [
-        "./*"
-      ]
+      "@/*": ["./*"]
     },
-    "types": [
-      "jest",
-      "@testing-library/jest-native"
-    ]
+    "types": ["jest", "@testing-library/jest-native"]
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    "src/screens/DestinationList/DestinationList.test.tsx",
-    "metro.config.js",
-    "test/jest.setup.ts",
-    ".expo/types/**/*.ts",
-    "expo-env.d.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "node_modules/**/*"
-  ]
+  "include": ["**/*.ts", "**/*.tsx", "metro.config.js", "test/jest.setup.ts"],
+  "exclude": ["node_modules", "node_modules/**/*"]
 }

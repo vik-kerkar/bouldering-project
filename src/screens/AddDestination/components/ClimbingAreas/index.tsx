@@ -204,7 +204,7 @@ const ClimbingAreas = () => {
         <IconButton
           iconName="SaveIcon"
           testID="save-area-button"
-          onPress={handleSubmit(saveArea)}
+          onPress={() => handleSubmit(saveArea)()}
         />
         <IconButton
           iconName="CancelIcon"
@@ -230,7 +230,7 @@ const ClimbingAreas = () => {
   const renderSavedAreaMarkers = () =>
     climbingAreas?.map((area, index) => <AreaMarker key={index} area={area} />);
   return (
-    <ScrollView>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.container}>
       <Text style={styles.title}>{addDestination.climbingAreas.title}</Text>
       <Map
         latitude={newDestination?.lat as number}
@@ -239,6 +239,7 @@ const ClimbingAreas = () => {
         onPress={handleMapSelection}
         testID="destination-map"
         zoomLevel={-7}
+        height={240}
       >
         {newArea && renderNewAreaMarker(newArea)}
         {renderSavedAreaMarkers()}

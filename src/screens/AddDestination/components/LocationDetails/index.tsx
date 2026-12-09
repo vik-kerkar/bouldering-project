@@ -10,7 +10,7 @@ import { useAddDestinationStore } from "../../state";
 
 import Strings from "@/src/constants/strings.json";
 
-import { LocationData, SearchMode } from "../../types";
+import { NewDestination, SearchMode } from "../../types";
 import styles from "./styles";
 import commonStyles from "../../styles";
 
@@ -56,7 +56,7 @@ const LocationDetails = React.memo(
 
     const onSubmit = async (data: FormData) => {
       const { id, name, ...placeFields } = selectedPlace || {};
-      const locationData: LocationData = {
+      const locationData: NewDestination = {
         placeId: id || "",
         ...placeFields,
         name: data.destinationName || name,
@@ -64,7 +64,7 @@ const LocationDetails = React.memo(
         description: data.describeLocation,
         gettingThere: data.howToGetThere,
         miscInfo: data.bestTimeToClimb,
-      } as LocationData;
+      } as NewDestination;
 
       setNewDestination(locationData);
 
